@@ -4,14 +4,18 @@ CONFIG += c++17
 INCLUDEPATH += src/ui
 
 SOURCES += \
-    src/main.cpp \
-    src/ui/mainwindow.cpp
+    src/diagram/diagramscene.cpp \
+    src/diagram/diagramview.cpp \
+    src/main/main.cpp \
+    src/main/mainwindow.cpp
 
 HEADERS += \
-    src/ui/mainwindow.h
+    src/diagram/diagramscene.h \
+    src/diagram/diagramview.h \
+    src/main/mainwindow.h
 
 FORMS += \
-    src/forms/mainwindow.ui
+    src/forms/ui/mainwindow.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
