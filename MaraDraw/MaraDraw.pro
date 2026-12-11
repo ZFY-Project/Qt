@@ -1,15 +1,29 @@
 QT += widgets
 
 CONFIG += c++17
-INCLUDEPATH += src/ui
+INCLUDEPATH += src
 
 SOURCES += \
+    src/core/document.cpp \
+    src/core/shape.cpp \
+    src/core/shapes/rectshape.cpp \
+    src/diagram/diagramarrow.cpp \
+    src/diagram/diagramblock.cpp \
+    src/diagram/diagramgroup.cpp \
+    src/diagram/diagrampin.cpp \
     src/diagram/diagramscene.cpp \
     src/diagram/diagramview.cpp \
     src/main/main.cpp \
     src/main/mainwindow.cpp
 
 HEADERS += \
+    src/core/document.h \
+    src/core/shape.h \
+    src/core/shapes/rectshape.h \
+    src/diagram/diagramarrow.h \
+    src/diagram/diagramblock.h \
+    src/diagram/diagramgroup.h \
+    src/diagram/diagrampin.h \
     src/diagram/diagramscene.h \
     src/diagram/diagramview.h \
     src/main/mainwindow.h

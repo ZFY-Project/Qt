@@ -2,9 +2,11 @@
 #define DIAGRAMVIEW_H
 
 #include <QObject>
+#include<QGraphicsView>
 
-class DiagramView
+class DiagramView : public QGraphicsView
 {
+    Q_OBJECT
 public:
     DiagramView();
 };
