@@ -56,8 +56,7 @@ int Document::count() const
 
 QList<Shape*> Document::allShapes() const
 {
-    QList<Shape*>shapes;
-    return shapes;
+    return shapes.values();
 }
 
 

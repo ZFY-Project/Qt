@@ -8,7 +8,7 @@ class DiagramView : public QGraphicsView
 {
     Q_OBJECT
 public:
-    DiagramView();
+    explicit DiagramView(QWidget*parent=nullptr);
 };
 
 #endif // DIAGRAMVIEW_H
