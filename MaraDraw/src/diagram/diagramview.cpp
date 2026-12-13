@@ -1,3 +1,5 @@
 #include "diagramview.h"
 
-DiagramView::DiagramView() {}
+DiagramView::DiagramView(QWidget*parent)
+    :QGraphicsView(parent)
+{}
