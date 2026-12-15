@@ -1,63 +1,58 @@
 #include "document.h"
-#include "shapes/rectshape.h"
 
-#include <QString>
+#include <utility>
+
+#include "element.h"
 
 Document::Document() {}
 
 Document::~Document()
 {
-    for (Shape* s : shapes)
-        delete s;
+    for (Element* e : std::as_const(elements))
+        delete e;
 }
 
-QUuid Document::createShape(QString type, QRectF rect)
+QUuid Document::createShape(const QString& type, QRectF rect, QVariantMap extra)
 {
-    Shape* shape=nullptr;
-    if(type == "rect")
-    {
-        shape = new RectShape();
-    }
-    if(!shape)
-        return QUuid();
-    QUuid id = shape->getId();
-    shape->setGeometry(rect);
-    shapes[id] = shape;
-    return id;
+    Element* e = new Element();       // 物种即数据:不需要工厂 if,type 就是档案的一个字段
+    e->setType(type);
+    e->setGeometry(rect);
+    e->setExtra(extra);
+
+    QUuid id = e->getId();
+    elements.insert(id, e);
+    return id;                        // 未知类型在本层不再防御:画布层按 type 决定画不画
 }
 
-bool Document::moveShape(QUuid id,QPointF newPos)
+bool Document::moveShape(QUuid id, QPointF newPos)
 {
-    Shape*s=shapes.value(id);
-    if(!s)
+    Element* e = elements.value(id, nullptr);
+    if (!e)
         return false;
-    s->setGeometry(QRectF(newPos,s->getGeometry().size()));
+    e->setGeometry(QRectF(newPos, e->getGeometry().size()));
     return true;
 }
 
 bool Document::removeShape(QUuid id)
 {
-    if (!shapes.contains(id))
+    if (!elements.contains(id))
         return false;
-    delete shapes.value(id);
-    shapes.remove(id);
+    delete elements.value(id);
+    elements.remove(id);
     return true;
 }
 
-Shape* Document::shape(QUuid id) const
+Element* Document::element(QUuid id) const
 {
-    return shapes.value(id, nullptr);
+    return elements.value(id, nullptr);
 }
 
 int Document::count() const
 {
-    return shapes.count();
+    return elements.count();
 }
 
-QList<Shape*> Document::allShapes() const
+QList<Element*> Document::allElements() const
 {
-    return shapes.values();
+    return elements.values();
 }
-
-
-

@@ -11,6 +11,9 @@ class DiagramGroup : public QGraphicsItemGroup
 public:
     explicit DiagramGroup(Document * doc,QUuid id,QGraphicsItem*parent = nullptr);
 
+protected:
+    QVariant itemChange(GraphicsItemChange change,const QVariant &value)override;
+
 private:
     Document * m_doc;
     QUuid m_id;

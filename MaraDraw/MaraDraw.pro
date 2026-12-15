@@ -5,8 +5,8 @@ INCLUDEPATH += src
 
 SOURCES += \
     src/core/document.cpp \
-    src/core/shape.cpp \
-    src/core/shapes/rectshape.cpp \
+    src/core/element.cpp \
+    src/core/library.cpp \
     src/diagram/diagramarrow.cpp \
     src/diagram/diagramblock.cpp \
     src/diagram/diagramgroup.cpp \
@@ -18,8 +18,8 @@ SOURCES += \
 
 HEADERS += \
     src/core/document.h \
-    src/core/shape.h \
-    src/core/shapes/rectshape.h \
+    src/core/element.h \
+    src/core/library.h \
     src/diagram/diagramarrow.h \
     src/diagram/diagramblock.h \
     src/diagram/diagramgroup.h \
@@ -35,3 +35,6 @@ FORMS += \
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
+
+RESOURCES += \
+    assets/resources.qrc

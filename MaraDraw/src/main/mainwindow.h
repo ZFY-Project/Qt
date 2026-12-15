@@ -3,6 +3,8 @@
 
 #include <QMainWindow>
 
+class Document;
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -19,5 +21,7 @@ public:
 
 private:
     Ui::MainWindow *ui;
+
+    Document*m_doc = nullptr;
 };
 #endif // MAINWINDOW_H

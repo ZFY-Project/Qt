@@ -3,6 +3,8 @@
 
 #include <QObject>
 #include <QGraphicsScene>
+#include<QDrag>
+#include<QDropEvent>
 
 #include <core/document.h>
 #include "diagramgroup.h"
@@ -12,6 +14,11 @@ class DiagramScene : public QGraphicsScene
     Q_OBJECT
 public:
     explicit DiagramScene(Document*doc,QObject *parent = nullptr);
+
+protected:
+    //void dragEnterEvent(QGraphicsSceneDragDropEvent*event)override;
+    //void dragMoveEvent(QGraphicsSceneDragDropEvent*event)override;
+    //void dropEvent(QGraphicsSceneDragDropEvent*event)override;
 
 private:
     void creatItems();                //将m_items填充

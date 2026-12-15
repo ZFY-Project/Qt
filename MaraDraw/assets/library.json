@@ -1,0 +1,13 @@
+{
+    "version": 1,
+    "shapes": [
+        {
+            "type": "rect",
+            "name": "矩形",
+            "defaultSize": [120, 80],
+            "fillColor": "#ffffff",
+            "strokeColor": "#000000",
+            "lineWidth": 1.0
+        }
+    ]
+}

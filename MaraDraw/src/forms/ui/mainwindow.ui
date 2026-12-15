@@ -435,11 +435,6 @@
        <property name="dragEnabled">
         <bool>true</bool>
        </property>
-       <item>
-        <property name="text">
-         <string>矩形</string>
-        </property>
-       </item>
       </widget>
      </item>
     </layout>

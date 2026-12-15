@@ -1,12 +1,9 @@
-#include "shape.h"
+#include "element.h"
 
-Shape::Shape()
-    :id(QUuid::createUuid())
+Element::Element()
+    : id(QUuid::createUuid())    // 出生即发号
     , geometry(0, 0, 100, 60)
     , fillColor(Qt::white)
     , strokeColor(Qt::black)
     , lineWidth(1.0)
 {}
-Shape::~Shape()
-{}
-

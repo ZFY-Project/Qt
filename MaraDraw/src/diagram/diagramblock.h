@@ -14,7 +14,7 @@ public:
 private:
     void reBuild();                     //创建
     Document * m_doc;                   //档案
-    QUuid m_id;                           //档案具体条目
+    QUuid m_id;                         //档案具体条目
 };
 
 #endif // DIAGRAMBLOCK_H
