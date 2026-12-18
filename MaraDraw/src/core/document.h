@@ -15,7 +15,7 @@ class Document
 public:
     Document();
     ~Document();
-    QUuid createShape(const QString& type, QRectF rect, QVariantMap extra = QVariantMap()); //图中增加图元,记录也增加
+    QUuid createElement(const QString& type, QRectF rect, QVariantMap extra = QVariantMap()); //图中增加图元,记录也增加
     bool moveShape(QUuid id, QPointF newPos);               //把指定图元挪到新位置(只改左上角坐标,宽高不变)
     bool removeShape(QUuid id);                             //移除记录并销毁档案本体(摘册+delete)
     Element* element(QUuid id) const;                       //通过id借阅图元档案(查无返回nullptr;只读,不准delete)

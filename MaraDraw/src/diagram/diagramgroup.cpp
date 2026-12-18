@@ -9,6 +9,7 @@ DiagramGroup::DiagramGroup(Document * doc,QUuid id,QGraphicsItem*parent)
     DiagramBlock * blockBody = new DiagramBlock(doc,id);
     addToGroup(blockBody);
     setFlag(QGraphicsItem::ItemIsMovable);
+    setFlag(QGraphicsItem::ItemIsSelectable);
 
     Element* e = doc ? doc->element(id) : nullptr;
     if (e)

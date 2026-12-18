@@ -5,9 +5,17 @@
             "type": "rect",
             "name": "矩形",
             "defaultSize": [120, 80],
-            "fillColor": "#ffffff",
-            "strokeColor": "#000000",
+            "fillColor": "#5b9bd5",
+            "strokeColor": "#2f5597",
             "lineWidth": 1.0
+        },
+        {
+            "type": "rect",
+            "name": "正方形",
+            "defaultSize": [90, 90],
+            "fillColor": "#70ad47",
+            "strokeColor": "#375623",
+            "lineWidth": 1.5
         }
     ]
 }

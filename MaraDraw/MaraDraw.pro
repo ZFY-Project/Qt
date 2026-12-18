@@ -4,6 +4,8 @@ CONFIG += c++17
 INCLUDEPATH += src
 
 SOURCES += \
+    src/components/elementlibrarypanel.cpp \
+    src/components/propertypanel.cpp \
     src/core/document.cpp \
     src/core/element.cpp \
     src/core/library.cpp \
@@ -14,9 +16,11 @@ SOURCES += \
     src/diagram/diagramscene.cpp \
     src/diagram/diagramview.cpp \
     src/main/main.cpp \
-    src/main/mainwindow.cpp
+    src/components/mainwindow.cpp
 
 HEADERS += \
+    src/components/elementlibrarypanel.h \
+    src/components/propertypanel.h \
     src/core/document.h \
     src/core/element.h \
     src/core/library.h \
@@ -26,10 +30,12 @@ HEADERS += \
     src/diagram/diagrampin.h \
     src/diagram/diagramscene.h \
     src/diagram/diagramview.h \
-    src/main/mainwindow.h
+    src/components/mainwindow.h
 
 FORMS += \
-    src/forms/ui/mainwindow.ui
+    src/components/elementlibrarypanel.ui \
+    src/components/mainwindow.ui \
+    src/components/propertypanel.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

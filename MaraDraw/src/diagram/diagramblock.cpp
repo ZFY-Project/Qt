@@ -2,6 +2,7 @@
 
 #include <QBrush>
 #include <QPen>
+#include <QPainter>
 
 #include "core/element.h"
 
@@ -11,23 +12,53 @@ DiagramBlock::DiagramBlock(Document*doc,QUuid id,QGraphicsItem*parent)
     reBuild();
 }
 
+QPainterPath DiagramBlock::buildPath(const Element* e)
+{
+    QPainterPath path;
+    if (!e) return path;
+    if (e->getType() == "rect")
+        path.addRect(QRectF(0, 0, e->getGeometry().width(), e->getGeometry().height()));
+    return path;
+}
+
 void DiagramBlock::reBuild()
 {
     Element* e = m_doc ? m_doc->element(m_id) : nullptr;
     if(!e)
         return;
-    auto rect = e->getGeometry();
-    auto fillColor = e->getFillColor();
-    auto strokeColor = e->getStrokeColor();
-    auto lineWidth = e->getLineWidth();
-
-    QPainterPath path;
-    if (e->getType() == "rect")                 // 视图层唯一的类型分发点:按物种画
-        path.addRect(QRectF(0, 0, rect.width(), rect.height()));   // 路径只画大小,位置归组pos
-    else
-        return;                                 // 未知/未实现的物种:暂不画(将来读extra里的路径数据)
-
+    auto path = buildPath(e);
     setPath(path);
-    setBrush(fillColor);
-    setPen(QPen(strokeColor,lineWidth));
+    setBrush(e->getFillColor());
+    setPen(QPen(e->getStrokeColor(),e->getLineWidth()));
+}
+
+QPixmap DiagramBlock::previewIcon(const ElementTemplate& et,QSize size)
+{
+    Element tmp;
+    tmp.setType(et.type);
+    tmp.setGeometry(QRectF(QPointF(0, 0), et.defaultSize));
+    tmp.setFillColor(et.fillColor);
+    tmp.setStrokeColor(et.strokeColor);
+    tmp.setLineWidth(et.lineWidth);
+
+    const QPainterPath path = buildPath(&tmp);
+
+    QPixmap pix(size);
+    pix.fill(Qt::transparent);
+
+    QPainter p(&pix);
+    p.setRenderHint(QPainter::Antialiasing);
+
+    const QRectF bounds = path.boundingRect();
+    const qreal scale = qMin(size.width()/bounds.width(),size.height()/bounds.height());
+    p.translate((size.width()  - bounds.width()  * scale) / 2 - bounds.left()  * scale,
+                (size.height() - bounds.height() * scale) / 2 - bounds.top()   * scale);
+    p.scale(scale, scale);
+
+    p.setBrush(tmp.getFillColor());
+    p.setPen(QPen(tmp.getStrokeColor(), tmp.getLineWidth() * 2));   // 小图标上线条加粗一倍,否则细如发丝
+    p.drawPath(path);
+    p.end();
+
+    return pix;
 }

@@ -12,16 +12,25 @@ Document::~Document()
         delete e;
 }
 
-QUuid Document::createShape(const QString& type, QRectF rect, QVariantMap extra)
+QUuid Document::createElement(const QString& type, QRectF rect, QVariantMap extra)
 {
-    Element* e = new Element();       // 物种即数据:不需要工厂 if,type 就是档案的一个字段
+    Element* e = new Element();
     e->setType(type);
     e->setGeometry(rect);
     e->setExtra(extra);
 
+    const QColor fill(extra.value("fillColor").toString());
+    if (fill.isValid())
+        e->setFillColor(fill);
+    const QColor stroke(extra.value("strokeColor").toString());
+    if (stroke.isValid())
+        e->setStrokeColor(stroke);
+    if (extra.contains("lineWidth"))
+        e->setLineWidth(extra.value("lineWidth").toDouble());
+
     QUuid id = e->getId();
     elements.insert(id, e);
-    return id;                        // 未知类型在本层不再防御:画布层按 type 决定画不画
+    return id;
 }
 
 bool Document::moveShape(QUuid id, QPointF newPos)
